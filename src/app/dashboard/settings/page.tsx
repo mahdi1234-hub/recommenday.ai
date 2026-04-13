@@ -196,14 +196,14 @@ export default function SettingsPage() {
 
               <div className="space-y-2">
                 <Label>AI Model (Cerebras)</Label>
-                <Select defaultValue="llama-4-scout-17b-16e-instruct">
+                <Select defaultValue="llama3.1-8b">
                   <SelectTrigger className="bg-white/5 border-white/10">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="bg-[#16181D] border-white/10">
-                    <SelectItem value="llama-4-scout-17b-16e-instruct">Llama 4 Scout 17B (Best)</SelectItem>
-                    <SelectItem value="llama-3.3-70b">Llama 3.3 70B</SelectItem>
-                    <SelectItem value="llama3.1-8b">Llama 3.1 8B (Fast)</SelectItem>
+                    <SelectItem value="llama3.1-8b">Llama 3.1 8B (Default)</SelectItem>
+                    <SelectItem value="qwen-3-235b-a22b-instruct-2507">Qwen 3 235B</SelectItem>
+                    <SelectItem value="gpt-oss-120b">GPT-OSS 120B</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

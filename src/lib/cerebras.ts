@@ -11,7 +11,7 @@ export async function cerebrasChat(messages: ChatMessage[], options?: {
   maxTokens?: number;
   model?: string;
 }) {
-  const model = options?.model || "llama-4-scout-17b-16e-instruct";
+  const model = options?.model || "llama3.1-8b";
   
   const response = await fetch(`${CEREBRAS_BASE_URL}/chat/completions`, {
     method: "POST",
@@ -23,7 +23,7 @@ export async function cerebrasChat(messages: ChatMessage[], options?: {
       model,
       messages,
       temperature: options?.temperature ?? 0.7,
-      max_completion_tokens: options?.maxTokens ?? 2048,
+      max_tokens: options?.maxTokens ?? 2048,
     }),
   });
 
@@ -81,7 +81,7 @@ export async function analyzeRecommendationPerformance(metrics: Record<string, n
 }
 
 export const CEREBRAS_MODELS = [
-  { id: "llama-4-scout-17b-16e-instruct", name: "Llama 4 Scout 17B", description: "Best for complex reasoning and code generation" },
-  { id: "llama-3.3-70b", name: "Llama 3.3 70B", description: "High-quality general purpose model" },
-  { id: "llama3.1-8b", name: "Llama 3.1 8B", description: "Fast, efficient for simple tasks" },
+  { id: "llama3.1-8b", name: "Llama 3.1 8B", description: "Fast and efficient for all tasks" },
+  { id: "qwen-3-235b-a22b-instruct-2507", name: "Qwen 3 235B", description: "Large model for complex reasoning" },
+  { id: "gpt-oss-120b", name: "GPT-OSS 120B", description: "High-quality open-source model" },
 ] as const;

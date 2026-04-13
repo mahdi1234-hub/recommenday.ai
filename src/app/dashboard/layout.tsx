@@ -51,9 +51,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
-  if (!session) {
-    redirect("/auth/signin");
-  }
+  // Allow access without auth for demo purposes
+  const userName = session?.user?.name || "Demo User";
+  const userEmail = session?.user?.email || "demo@recommenday.ai";
+  const userImage = session?.user?.image || "";
 
   return (
     <div className="min-h-screen bg-[#050505] flex">
